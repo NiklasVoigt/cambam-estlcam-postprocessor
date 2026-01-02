@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PostProcessor xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="0.9.8.0">
+  <PostFile>{$comment} Made using CamBam {$endcomment}
+{$header}
+{$mops}
+{$footer}
+</PostFile>
+  <Header>{$comment} {$cbfile.name} {$date} {$endcomment}
+{$tooltable}
+{$cbfile.header}
+{$units} {$distancemode} {$velocitymode} {$cuttercomp(off)}
+{$toolchange(first)}
+G0 X0 Y0
+
+</Header>
+  <Footer>M9
+{$clearance}
+{$spindle(off)}
+G0 X0 Y0
+{$cbfile.footer}
+{$endrewind}
+</Footer>
+  <ToolTableItem>{$comment} T{$tool.index} : {$tool.name} {$endcomment}</ToolTableItem>
+  <ToolChange>
+T{$tool.index} M6{$comment}{$tool.name}{$endcomment}</ToolChange>
+  <MOP>{$comment} {$mop.name} {$endcomment}
+{$toolchange}
+{$velocitymode} {$workplane}
+{$mop.header}
+{$spindle} {$s}
+
+{$blocks}
+{$clearance}
+{$mop.footer}
+
+</MOP>
+</PostProcessor>
